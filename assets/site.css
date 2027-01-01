@@ -110,13 +110,10 @@ figcaption{font-size:.95rem;line-height:1.5;color:var(--slate);margin-top:.75rem
 .key{display:block;margin-bottom:.35rem;color:var(--navy);font-weight:500}
 .key b{font-weight:inherit;display:inline-flex;align-items:baseline;max-width:100%;margin-right:.9em}
 .key i{display:inline-block;flex:0 0 auto;width:.8em;height:.8em;border-radius:50%;margin-right:.4em;vertical-align:-.05em}
-.methods{padding-block:clamp(2.5rem,5vw,3.5rem);border-top:1px solid var(--line)}
+.methods{padding-block:clamp(3rem,6vw,4.5rem);border-top:1px solid var(--line)}
+.topic-index + .methods{border-top:0;padding-top:1rem}
+.methods.band{border-top:0;background:var(--ice);clip-path:inset(0 -100vmax);box-shadow:0 0 0 100vmax var(--ice);margin-block:1rem}
 .methods-head{margin-bottom:1.75rem}
-.tool-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.1rem 2.5rem;margin:0 0 1rem;padding-bottom:2rem;border-bottom:1px solid var(--line)}
-.tool-index a{text-decoration-color:transparent;display:block}
-.tool-index a:hover b{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.2em}
-.tool-index b{font:700 1.05rem/1.3 var(--display);display:block}
-.tool-index span{color:var(--slate);font-size:.95rem;line-height:1.35;display:block;margin-top:.15rem}
 .methods-head p{margin-top:.9rem;color:var(--slate)}
 .tools{list-style:none;margin:0;padding:0}
 .tools li{padding-bottom:2.25rem;margin-bottom:2.25rem;border-bottom:1px solid var(--line);scroll-margin-top:1.5rem}
@@ -133,7 +130,7 @@ figcaption{font-size:.95rem;line-height:1.5;color:var(--slate);margin-top:.75rem
 .wide-figure img{width:100%}
 .overview{margin:0 0 1rem}
 .overview img{border:1px solid var(--line);border-radius:4px}
-.topic.band .figure img{background:#fff;padding:1.25rem;border:1px solid var(--line);border-radius:4px}
+.topic.band .figure img,.methods.band .figure img{background:#fff;padding:1.25rem;border:1px solid var(--line);border-radius:4px}
 .ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:2.5rem 3.5rem;margin:2.25rem 0 3rem}
 .ideas svg{width:100%;max-width:20rem;height:auto;display:block;margin-bottom:1.1rem}
 .ideas p{margin:.5rem 0 0}

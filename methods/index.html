@@ -6,13 +6,13 @@ permalink: /methods/
 description: Open-source software from the Secrier Lab for spatial omics, single-cell AI, tumour dormancy and mutational processes.
 lede: We develop computational methods for single-cell and spatial omics data, combining AI with statistics borrowed from ecology and geography. Our software is open source and free to use.
 ---
-<nav class="tool-index" aria-label="Software on this page">
+<nav class="topic-index" aria-label="Software on this page">
 {% for g in site.data.methods %}{% for t in g.tools %}
-  <a href="#{{ t.name | slugify }}"><b>{{ t.name }}</b><span>{{ t.short }}</span></a>
+  <a href="#{{ t.name | slugify }}">{{ t.name }}</a>
 {% endfor %}{% endfor %}
 </nav>
 {% for g in site.data.methods %}
-<section class="methods">
+<section class="methods{% cycle '', ' band' %}">
   <h2 class="methods-head">{{ g.group }}</h2>
   <ul class="tools">
   {% for t in g.tools %}
