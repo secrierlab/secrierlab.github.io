@@ -1,0 +1,5 @@
+# Optional. The caption under a gallery photo normally comes from its file name.
+# When it needs punctuation (an apostrophe or a comma), write it here instead:
+# the file name without .jpg, then the caption. The year is added automatically.
+2026-06-Luca-paper-celebration: "Luca's paper celebration"
+2026-01-stable-embeddings-unstable-biology: "Stable embeddings, unstable biology"

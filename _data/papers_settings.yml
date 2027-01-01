@@ -1,0 +1,36 @@
+# Settings for the automatic papers list.
+# The list itself (_data/papers.json) is rewritten every week from Europe PMC,
+# which covers PubMed, bioRxiv and medRxiv. Do not edit papers.json by hand:
+# change this file instead, and the list refreshes itself a few minutes later.
+
+# Whose papers to collect.
+query: 'AUTH:"Secrier M"'
+author: "Secrier M"
+
+# Entries to leave out. Use the PubMed ID, the PPR number or the DOI.
+# Corrections, and preprints whose published version is already listed under a
+# similar title, are left out automatically. This is for the ones it can't tell.
+hide:
+  - PPR424196    # preprint of "Genomic hallmarks ... of G0 cell cycle arrest" (37221612)
+  - PPR616042    # preprint of "Cancer-associated fibroblasts ..." (40640495)
+  - PPR965353    # preprint of "Spatial ecology of breast cancer ..." (42426855)
+
+# Papers the search misses. Use the PubMed ID or the DOI.
+add:
+  - "34284036"   # serial ctDNA detection, Gastroenterology 2021
+
+# Papers that Europe PMC does not have: brand new ones, and conference papers that
+# it does not cover. Each one is replaced by its Europe PMC record if that appears,
+# so there is no need to remove it here.
+new:
+  - doi: "10.1186/s13059-026-04350-1"
+    url: "https://link.springer.com/article/10.1186/s13059-026-04350-1"
+    title: "SPiCe: integrative spatial modelling of cellular plasticity using graph neural networks and geostatistics"
+    authors: "Withnell E, Celik C, Secrier M"
+    venue: "Genome Biol"
+    date: "2026-12-30"
+  - doi: "10.1007/978-3-032-04981-0_57"
+    title: "Teaching Pathology Foundation Models to Accurately Predict Gene Expression with Parameter Efficient Knowledge Transfer"
+    authors: "Pan S, Chen J, Secrier M"
+    venue: "MICCAI"
+    date: "2025-09-20"

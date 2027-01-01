@@ -1,0 +1,101 @@
+# Form-based editing with Pages CMS: https://app.pagescms.org (sign in with GitHub)
+media:
+  - name: people
+    label: Portraits
+    input: images/people
+    output: /images/people
+    extensions: [jpg, jpeg, png, webp, heic]
+    rename: safe
+  - name: gallery
+    label: Lab life photos
+    input: images/gallery
+    output: /images/gallery
+    extensions: [jpg, jpeg, png, webp, heic]
+    rename: safe
+  - name: funders
+    label: Funder logos
+    input: images/funders
+    output: /images/funders
+
+content:
+  - name: people
+    label: People
+    type: collection
+    path: _people
+    filename: "{primary}.md"
+    view:
+      primary: name
+      fields: [name, status, role]
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: current
+        description: When someone leaves, change this to "Past member" and fill in what they do now.
+        options:
+          values:
+            - { value: current, label: Current member }
+            - { value: alumni, label: Past member }
+      - name: group
+        label: Group
+        type: select
+        description: Sets the order on the People page.
+        options:
+          values:
+            - { value: pi, label: Principal investigator }
+            - { value: postdoc, label: Postdoc or research fellow }
+            - { value: phd, label: PhD student }
+            - { value: student, label: MSc or undergraduate student, or intern }
+            - { value: visiting, label: Visitor }
+      - { name: role, label: Role, type: string, required: true, description: "For example: PhD Student" }
+      - { name: affiliation, label: Second line, type: string, description: "Programme, fellowship or other institution (optional)" }
+      - { name: now, label: Now, type: string, description: "Past members only, for example: postdoc at the University of Cambridge" }
+      - { name: order, label: Position, type: number, description: "Lower numbers come first within the group. When empty: current members follow in alphabetical order, past members go to the top." }
+      - { name: photo, label: Photo, type: image, options: { media: people }, description: "Any photo works. It is cropped around the face automatically." }
+      - { name: email, label: Email, type: string }
+      - { name: website, label: Website, type: string }
+      - { name: ucl, label: UCL profile address, type: string }
+      - { name: scholar, label: Google Scholar address, type: string }
+      - { name: orcid, label: ORCID, type: string, description: "For example: 0000-0003-2758-1741" }
+      - { name: github, label: GitHub username, type: string }
+      - { name: linkedin, label: LinkedIn address, type: string }
+      - { name: bluesky, label: Bluesky handle, type: string, description: "For example: name.bsky.social" }
+      - { name: twitter, label: X (Twitter) username, type: string }
+      - { name: pubs_as, label: Name in papers, type: string, description: "As in PubMed, for example: Withnell E. Separate variants with commas." }
+      - { name: body, label: Bio, type: rich-text }
+
+  - name: posts
+    label: News
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, date]
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: body, label: Text, type: rich-text }
+
+  - name: media
+    label: In the media
+    type: file
+    path: _data/media.yml
+    list: true
+    fields:
+      - { name: title, label: Headline, type: string, required: true }
+      - { name: url, label: Link, type: string, required: true }
+      - { name: outlet, label: Published by, type: string, required: true, description: "For example: Cancer Research UK" }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: note, label: One line of context, type: string, description: "Optional. What the item is about." }
+  - name: funders
+    label: Funders
+    type: file
+    path: _data/funders.yml
+    list: true
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: url, label: Website, type: string, required: true }
+      - { name: logo, label: Logo, type: image, options: { media: funders }, description: "Optional. Use the funder's official logo file. Without one, the name is shown." }

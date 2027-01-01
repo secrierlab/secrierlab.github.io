@@ -1,0 +1,11 @@
+{% assign p = include.person %}<ul class="links">
+{% if p.email and p.email != "" and p.status == "current" %}{% assign bits = p.email | split: "@" %}<li><a class="mail" href="{{ '/contact/' | relative_url }}" data-u="{{ bits[0] }}" data-d="{{ bits[1] }}">Email</a></li>{% endif %}
+{% if p.ucl and p.ucl != "" %}<li><a href="{{ p.ucl }}">UCL profile</a></li>{% endif %}
+{% if p.website and p.website != "" %}<li><a href="{{ p.website }}">Website</a></li>{% endif %}
+{% if p.scholar and p.scholar != "" %}<li><a href="{{ p.scholar }}">Google Scholar</a></li>{% endif %}
+{% if p.orcid and p.orcid != "" %}<li><a href="https://orcid.org/{{ p.orcid }}">ORCID</a></li>{% endif %}
+{% if p.github and p.github != "" %}<li><a href="https://github.com/{{ p.github }}">GitHub</a></li>{% endif %}
+{% if p.linkedin and p.linkedin != "" %}<li><a href="{{ p.linkedin }}">LinkedIn</a></li>{% endif %}
+{% if p.bluesky and p.bluesky != "" %}<li><a href="https://bsky.app/profile/{{ p.bluesky }}">Bluesky</a></li>{% endif %}
+{% if p.twitter and p.twitter != "" %}<li><a href="https://twitter.com/{{ p.twitter }}">X (Twitter)</a></li>{% endif %}
+</ul>

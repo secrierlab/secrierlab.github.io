@@ -1,0 +1,5 @@
+{% assign p = include.paper %}<li class="paper" data-part="{{ p.part }}" data-kind="{{ p.kind }}">
+<a class="paper-title" href="{{ p.url }}">{{ p.title }}</a>
+<span class="paper-authors">{{ p.authors }}</span>
+<span class="paper-meta"><cite>{{ p.venue }}</cite>{% if include.year %}, {{ p.year }}{% endif %}{% if p.kind == "preprint" %}<span class="tag">Preprint</span>{% elsif p.kind == "review" %}<span class="tag">Review</span>{% endif %}{% if p.part == "consortium" %}<span class="tag soft">Consortium</span>{% endif %}{% if p.preprint_url %} <a href="{{ p.preprint_url }}">Preprint version</a>{% endif %}</span>
+</li>

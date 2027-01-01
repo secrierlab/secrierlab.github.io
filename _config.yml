@@ -1,23 +1,27 @@
 title: Secrier Lab
-description: Computational Cancer Biology @ UCL
+description: Computational cancer biology at the UCL Genetics Institute. We use AI, single-cell and spatial omics data to study tumour dormancy, cell plasticity and resistance to treatment.
 url: https://secrierlab.github.io
 baseurl: ""
 permalink: /:categories/:title/
 markdown: kramdown
+lang: en-GB
+logo: /images/site/logo.png
 
-# GitHub Pages–approved plugins
+# Everyone in the lab, past and present, has one file in _people/.
+collections:
+  people:
+    output: true
+    permalink: /team/:name/
+
+defaults:
+  - scope: { path: "", type: people }
+    values: { layout: person }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
 plugins:
   - jekyll-feed
   - jekyll-sitemap
   - jekyll-seo-tag
 
-collections:
-  papers:
-    output: true
-    permalink: /papers/:slug/
-  people:
-    output: true
-    permalink: /team/:slug/
-  projects:
-    output: true
-    permalink: /projects/:slug/
+exclude: [README.md, scripts, LICENSE]

@@ -1,231 +1,94 @@
 ---
-layout: page
-hide_logo: true
+layout: default
+title: Secrier Lab
+script: /assets/cells.js
 ---
-
-
-<head>
-
-	<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-29558187-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-29558187-2');
-</script>
-
-
-	<meta name="google-site-verification" content="rF5oaz2nqePuTH7ASZabxCwATKFb99-b_CbczfP127s" />
-	<meta charset="utf-8"/>
-	<title>secrier lab</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="keywords" content="UCL, cancer, genomics, mutational signatures, computational biology, AI, cancer dormancy, quiescence, UCL Genetics Institute">
-
-    <!-- Customized Bootstrap + Font Awesome + Solarized -->
-    <link href="/css/style.css" rel="stylesheet" media="screen">
-
-	<!-- Favicon -->
-	<link rel="shortcut icon" href="/images/logoSecrier.png"/>
-
-	<!-- Google Analytics -->
-	<script>
-		(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-		(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-		m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-		})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-		ga('create', 'UA-58618307-1', 'secrierlab.github.io');
-		ga('send', 'pageview');
-
-	</script>
-
-</head>
-
-<body>
-
-	<div class="container">
-
-	<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-md-12">
-		<object class="pull-left biglogo" data="/images/logoSecrierW.png" type="image/png"></object>
-		<div class="bigtitle logobox" style="display:table-cell; vertical-align:middle">
-		Secrier Lab
-		<div class="bigspacer"></div>
-		<div class="smallhead">
-			<strong>Computational Cancer Biology @ UCL Genetics Institute</strong>
-		</div>
-		</div>
-	</div>
-</div>
-
-		<div class="bigspacer"></div>
-
-<div class="row">
-	<div class="col-md-12">
-		<div class="smallhead" align="justify">
-			The Secrier lab at the <a class="off" href="https://www.ucl.ac.uk/biosciences/departments/gee/research-centres/genetics-institute"><strong>UCL Genetics Institute</strong></a> addresses fundamental questions on somatic evolution using cancer as a primary system of investigation, along two main axes: <br>
-<br>
-      (1) How mutational processes shape cellular plasticity and intrinsic adaptation to stress; <br>
-      (2) How cells co-evolve with their microenvironmental niche to evade therapy and persist in the tissue. <br>
-      <br>
-      We are interested in understanding the mutational processes underlying cancer development and the cell state transitions that enable progression to advanced malignancy, as well as the role of the tumour microenvironment in this process.
-      To address such questions, we develop and apply cutting edge statistical modelling, data integration and machine learning methods to link bulk, single cell, spatial transcriptomics and digital pathology data.
-      The lab has been awarded a <b><a href="https://www.ucl.ac.uk/news/2020/oct/ucl-academics-named-future-leaders-fellows">UKRI Future Leaders Fellowship</a></b> to explore the mutational processes and spatial context of tumour dormancy.
-			<div class="smallspacer"></div>
-			<img class="center" width="1000" src="/images/image2_Secrier.jpg">
-			</div>
-	</div>
-</div>
-
-<div class="smallspacer"></div>
-
-<div class="row">
-    <!-- <div class="col-md-4">
-        <div class="head">
-            <a class="off" href="/blog/">Recent posts</a>
-        </div>
-        <div class="bigspacer"></div>
-        <div class="feedbox pad-left">
-
-        </div>
-        <div class="bigspacer"></div>
-    </div> -->
-    <!-- <div class="col-md-4"> -->
-		<div class="head">
-			<a class="off" href="/papers/">
-				Selected papers
-			</a>
-		</div>
-		<div class="bigspacer"></div>
-		
-    <div class="note">
-      <i class="fa fa-file-text-o fa-fw"></i>
-      <a class="off" href="https://pubmed.ncbi.nlm.nih.gov/37919776/">
-      Multi-scale characterisation of homologous recombination deficiency in breast cancer.
-      </a>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1>Secrier Lab</h1>
+      <p class="tagline">Computational Cancer Biology</p>
+      <p>We are a research group at the <a href="https://www.ucl.ac.uk/biosciences/departments/gee/research-centres/genetics-institute">UCL Genetics Institute</a>. We study how cancer cells evolve and adapt within their tissue niche, integrating genomics, spatial biology and AI, and developing much of the methodology ourselves.</p>
+      <p class="actions"><a class="button" href="{{ '/projects/' | relative_url }}">Our research</a> <a class="button plain" href="{{ '/team/' | relative_url }}">Meet the team</a></p>
     </div>
-    <div class="smallspacer"></div>
-    <div class="smallnote">
-      Jacobson et al, Genome Med 2023.
+    <figure class="dish">
+      <canvas id="cells" role="img" aria-label="Illustration of a tissue: most cells are dormant, a few are dividing"></canvas>
+      <figcaption>Navy cells are dormant, red cells are dividing. <span class="can-hover">Move over them to wake them up.</span><span class="can-touch">Tap to wake them up.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap band">
+  <h2>Why some cancer cells survive treatment</h2>
+  <div class="ideas">
+    <div>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Dividing cells and a resting cell, with arrows in both directions">
+        <g fill="#ee1b52"><circle cx="58" cy="52" r="26"/><circle cx="92" cy="104" r="30"/><circle cx="38" cy="112" r="19"/></g>
+        <g fill="#fff" opacity=".7"><circle cx="50" cy="52" r="6"/><circle cx="66" cy="52" r="6"/><circle cx="83" cy="104" r="7"/><circle cx="101" cy="104" r="7"/><circle cx="32" cy="112" r="4.5"/><circle cx="44" cy="112" r="4.5"/></g>
+        <g fill="none" stroke="#4b6079" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M143 72h48m-10-9 10 9-10 9"/><path d="M191 100h-48m10-9-10 9 10 9"/></g>
+        <circle cx="252" cy="86" r="42" fill="#001d42"/><circle cx="252" cy="86" r="15" fill="#fff" opacity=".22"/>
+      </svg>
+      <h3>They lie dormant</h3>
+      <p>Cells that stop dividing can escape drugs aimed at dividing cells, then wake up years later.</p>
     </div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>			
-		
-    <div class="note">
-      <i class="fa fa-file-text-o fa-fw"></i>
-      <a class="off" href="https://pubmed.ncbi.nlm.nih.gov/37860768/">
-      HistoMIL: A Python package for training multiple instance learning models on histopathology slides. 
-      </a>
+    <div>
+      <svg viewBox="0 0 320 170" role="img" aria-label="A cell changing gradually from a round shape to a long, thin one">
+        <circle cx="54" cy="86" r="38" fill="#001d42"/><circle cx="54" cy="86" r="13" fill="#fff" opacity=".22"/>
+        <path d="M112 86c4-30 24-40 46-34 24 6 42 16 44 34-2 20-22 30-44 34-24 4-42-8-46-34z" fill="#771c4a"/><circle cx="154" cy="86" r="12" fill="#fff" opacity=".4"/>
+        <path d="M220 104c18-4 26-34 48-36 18-2 26 8 42 0-8 18-20 18-30 30-14 18-34 18-60 6z" fill="#ee1b52"/><ellipse cx="266" cy="88" rx="11" ry="8" fill="#fff" opacity=".6" transform="rotate(-22 266 88)"/>
+      </svg>
+      <h3>They change identity</h3>
+      <p>Plastic cells shift between states, which helps them to move, adapt and tolerate stress.</p>
     </div>
-    <div class="smallspacer"></div>
-    <div class="smallnote">
-      Pan and Secrier. iScience 2023.
+    <div>
+      <svg viewBox="0 0 320 170" role="img" aria-label="Resting cells sheltered by a ring of other cells">
+        <g fill="none" stroke="#8fbfcb" stroke-width="13" stroke-linecap="round"><path d="M98 52q26-34 62-34"/><path d="M182 21q36 8 48 40"/><path d="M233 86q-2 38-34 56"/><path d="M174 151q-40 6-66-20"/><path d="M95 110q-12-18-7-34"/></g>
+        <g fill="#001d42"><circle cx="150" cy="72" r="23"/><circle cx="188" cy="92" r="18"/><circle cx="146" cy="113" r="16"/></g>
+        <g fill="#fff" opacity=".22"><circle cx="150" cy="72" r="8"/><circle cx="188" cy="92" r="6.5"/><circle cx="146" cy="113" r="5.5"/></g>
+        <g fill="#ee1b52"><circle cx="40" cy="40" r="12"/><circle cx="284" cy="126" r="14"/><circle cx="276" cy="36" r="9"/><circle cx="46" cy="136" r="10"/></g>
+      </svg>
+      <h3>They find shelter</h3>
+      <p>Fibroblasts, immune cells and other neighbours create niches that can protect them.</p>
     </div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>			
-		
-    <div class="note">
-      <i class="fa fa-file-text-o fa-fw"></i>
-      <a class="off" href="https://pubmed.ncbi.nlm.nih.gov/37454136/">
-      Mutational signature dynamics shaping the evolution of oesophageal adenocarcinoma.
-      </a>
+  </div>
+  <div class="prose">
+    <p>Cancer is an ideal system for studying how cells adapt, because evolution plays out quickly and leaves a record in the genome. We ask how mutational processes shape a cell's capacity to adapt to stress, and how cells co-evolve with the community around them.</p>
+    <p>We develop the methods this requires: graph neural networks and geostatistics that separate a cell's intrinsic state from the influence of its neighbours, spatial statistics that test how cell populations are arranged relative to one another, and foundation models trained on single-cell data. Our aim is to find the cells that persist through treatment, and ways to reach them before cancer returns.</p>
+    <p>A <a href="https://www.ucl.ac.uk/news/2020/oct/ucl-academics-named-future-leaders-fellows">UKRI Future Leaders Fellowship</a> supports our work on the mutational processes and spatial context of tumour dormancy.</p>
+    <p class="actions"><a class="button" href="{{ '/projects/' | relative_url }}">Our research</a> <a class="button plain" href="{{ '/methods/' | relative_url }}">Methods and software</a></p>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap band split">
+    <div class="split-head">
+      <h2>Latest from the lab</h2>
+      <p><a href="{{ '/papers/' | relative_url }}">See all {{ site.data.papers.papers | size }} papers</a></p>
     </div>
-    <div class="smallspacer"></div>
-    <div class="smallnote">
-      
-    </div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>			
-		
-    <div class="note">
-      <i class="fa fa-file-text-o fa-fw"></i>
-      <a class="off" href="https://pubmed.ncbi.nlm.nih.gov/37221612/">
-      Genomic hallmarks and therapeutic implications of G0 cell cycle arrest in cancer.
-      </a>
-    </div>
-    <div class="smallspacer"></div>
-    <div class="smallnote">
-      Wiecek et al, Genome Biol 2023.
-    </div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>		
+    <ul class="papers">
+      {% assign led = site.data.papers.papers | where: "part", "lead" %}
+      {% for paper in led limit: 5 %}{% include paper.html paper=paper year=true %}{% endfor %}
+    </ul>
+  </div>
+</section>
 
-    <div class="note">
-      <i class="fa fa-file-text-o fa-fw"></i>
-      <a class="off" href="https://www.nature.com/articles/s41467-023-36439-7">
-      Genomic and microenvironmental heterogeneity shaping epithelial-to-mesenchymal trajectories in cancer.
-      </a>
-    </div>
-    <div class="smallspacer"></div>
-    <div class="smallnote">
-      Tagliazucci et al, Nat Commun 2023.
-    </div>
-    <div class="spacer"></div>
-    <div class="spacer"></div>
+<section class="wrap band team-strip">
+  <img src="{{ '/images/gallery/2026-12-team-photo.jpg' | relative_url }}" alt="The lab together on an evening out, December 2026" loading="lazy">
+  <div>
+    <h2>The people behind it</h2>
+    <p>We are a multidisciplinary group, and we work with biologists and clinicians on most of our projects. We encourage creativity, independent thinking and a playful attitude towards science.</p>
+    <p class="actions"><a class="button" href="{{ '/team/' | relative_url }}">Meet the team</a> <a class="button plain" href="{{ '/misc/join/' | relative_url }}">Join us</a></p>
+  </div>
+</section>
 
-				<div class="note">
-					<i class="fa fa-file-text-o fa-fw"></i>
-					<a class="off" href="https://pubmed.ncbi.nlm.nih.gov/27595477/">
-					Mutational signatures in esophageal adenocarcinoma define etiologically distinct subgroups with therapeutic relevance.
-					</a>
-				</div>
-				<div class="smallspacer"></div>
-				<div class="smallnote">
-					Secrier et al, Nat Genet 2016.
-				</div>
-
-
-		<!--<div class="bigspacer"></div>-->
-    <!-- </div> -->
-    <!-- <div class="col-md-4">
-        <div class="head">
-            <a class="off" href="/projects/">Active projects</a>
-        </div>
-        <div class="bigspacer"></div>
-        <div class="feedbox pad-left">
-
-        </div>
-        <div class="bigspacer"></div>
-    </div>     -->
-</div>
-
-<div class="row">
-<div class="hugespacer"></div>
-<div class="head">
-	Misc
-</div>
-<div class="spacer"></div>
-<ul class="list-inline">
-
-	<li class="footernav">
-		&gt; <a class="off" href="/misc/join/">Join</a>
-	</li>
-
-	<li class="footernav">
-		&gt; <a class="off" href="/misc/contact/">Contact</a>
-	</li>
-
-	<li class="footernav">
-		&gt; <a class="off" href="/misc/about/">About</a>
-	</li>
-
-</ul>
-</div>
-
-
-	</div>
-
-	<div id="footer"><span style="display:none">foo</span></div>
-
-	<!-- MathJax support -->
-	<script type="text/javascript"
-	 src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-	<!-- MathJax config -->
-	<script src="/js/mathjax.config.js"></script>
-
-</body>
-
+<section class="wrap funding" id="funders">
+  <div>
+    <h2>Our funders</h2>
+    <p>We are grateful to the organisations that support our research, now and in the past.</p>
+  </div>
+  <ul>
+    {% for f in site.data.funders %}
+    <li><a href="{{ f.url }}">{% if f.logo and f.logo != "" %}<img src="{{ f.logo | relative_url }}" alt="{{ f.name | escape }}" loading="lazy">{% else %}{{ f.name }}{% endif %}</a></li>
+    {% endfor %}
+  </ul>
+</section>
