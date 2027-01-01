@@ -1,0 +1,7 @@
+# The order in which current members appear on the People page.
+# "group" in a person's file must be one of these.
+- pi
+- postdoc
+- phd
+- student
+- visiting

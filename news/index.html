@@ -1,0 +1,14 @@
+---
+layout: page
+title: News
+permalink: /news/
+---
+<ul class="posts">
+{% for post in site.posts %}
+  <li>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p class="quiet">{{ post.date | date: "%-d %B %Y" }}</p>
+    <p>{{ post.excerpt | strip_html | truncatewords: 45 }}</p>
+  </li>
+{% endfor %}
+</ul>

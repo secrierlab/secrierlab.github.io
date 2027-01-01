@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<article class="wrap page profile">
+  <div class="profile-side">
+    {% include portrait.html person=page eager=true %}
+    {% include person_links.html person=page %}
+  </div>
+  <div class="profile-main">
+    <h1>{{ page.name }}</h1>
+    <p class="lede">{{ page.role }}{% if page.affiliation %}<br><span class="quiet">{{ page.affiliation }}</span>{% endif %}
+    {% if page.status == "alumni" %}<br><span class="quiet">Former lab member{% if page.now %}, now {{ page.now }}{% endif %}</span>{% endif %}</p>
+    <div class="prose">
+{{ content }}
+    </div>
+    {% if page.pubs_as and page.pubs_as != "" %}
+      {% assign names = page.pubs_as | split: "," %}
+      {% capture list %}{% for paper in site.data.papers.papers %}{% assign mine = false %}{% for n in names %}{% assign clean = n | strip %}{% if paper.author_list contains clean %}{% assign mine = true %}{% endif %}{% endfor %}{% if mine %}{% if page.group != "pi" or paper.part == "lead" %}{% include paper.html paper=paper year=true %}{% endif %}{% endif %}{% endfor %}{% endcapture %}
+      {% assign trimmed = list | strip %}
+      {% if trimmed != "" %}
+      <h2>{% if page.group == "pi" %}Papers led by the lab{% else %}Papers with the lab{% endif %}</h2>
+      <ul class="papers">{{ list }}</ul>
+      {% if page.group == "pi" %}<p><a href="{{ '/papers/' | relative_url }}">All papers</a></p>{% endif %}
+      {% endif %}
+    {% endif %}
+  </div>
+</article>

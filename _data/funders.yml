@@ -1,0 +1,17 @@
+# Shown under "Our funders" on the home page, in this order.
+# To show a funder's logo instead of its name, put the official logo file in
+# images/funders/ and add a line such as:  logo: /images/funders/wellcome.svg
+- name: UKRI Future Leaders Fellowship
+  url: https://www.ukri.org/what-we-do/developing-people-and-skills/future-leaders-fellowships/
+- name: Medical Research Council
+  url: https://www.ukri.org/councils/mrc/
+- name: Cancer Research UK
+  url: https://www.cancerresearchuk.org/
+- name: Breast Cancer Now
+  url: https://breastcancernow.org/
+- name: Biotechnology and Biological Sciences Research Council
+  url: https://www.ukri.org/councils/bbsrc/
+- name: Wellcome
+  url: https://wellcome.org/
+- name: Academy of Medical Sciences
+  url: https://acmedsci.ac.uk/

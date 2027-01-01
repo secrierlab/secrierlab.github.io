@@ -1,227 +1,88 @@
 ---
 layout: page
+title: Research
+wide: true
+permalink: /projects/
+description: "How cells evolve and adapt within their tissue niche: dormancy, plasticity and mutational processes, in cancer and in healthy tissue."
+lede: "We study how cells evolve and adapt within their tissue niche. Cancer is an ideal system for this, because evolution plays out quickly and leaves a record in the genome. We ask how mutational processes shape a cell's capacity to adapt to stress, and how cells co-evolve with the community around them."
 ---
+<nav class="topic-index" aria-label="Topics on this page">
+  <a href="#dormancy">Dormancy and quiescence</a>
+  <a href="#plasticity">Cell plasticity</a>
+  <a href="#tissue">Tissue structure and dynamics</a>
+  <a href="#resistance">Resistance to treatment</a>
+  <a href="#mutational">Mutational processes</a>
+</nav>
+<figure class="figure overview">
+  <img src="{{ '/images/figures/research-overview.jpg' | relative_url }}" alt="Schematic in three panels. Risk factors and genomic drivers give mutational processes, tissue heterogeneity gives spatial architecture, and both feed models that predict clinical outcome">
+  <figcaption>How we work: from the mutational processes that cause change, through the spatial architecture that gives them context, to models that predict outcome.</figcaption>
+</figure>
 
-<head>
-	<meta charset="utf-8"/>
-	<title>Secrier lab / Projects</title>
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<section class="topic stacked" id="dormancy">
+  <div class="topic-text">
+    <h2>Dormancy and quiescence</h2>
+    <p>Cells can leave the cell cycle and enter G0, in a reversible, non-proliferative state known as quiescence. In cancer, these cells can withstand therapies that act on dividing cells, and may later re-enter the cell cycle and cause a relapse. They are rare and vary with context, which makes them difficult to identify.</p>
+    <p>We developed a transcriptional signature of G0 arrest and applied it across solid tumours. Its prevalence varies widely between cancers. It emerges preferentially in less mutated genomes that retain TP53 and lack the hallmarks of DNA repair deficiency, but show increased APOBEC mutagenesis. We also found genomic dependencies of this state, and validated the centrosomal gene CEP89 as a modulator of the balance between proliferation and arrest (<a href="https://doi.org/10.1186/s13059-023-02963-4">Wiecek et al., Genome Biology 2023</a>).</p>
+    <p>In breast cancer, we described a G0 state that resembles drug-tolerant persister cells. It has a low burden of copy number alterations, reprogrammed stress response pathways and increased epithelial-mesenchymal plasticity (<a href="https://doi.org/10.1186/s13073-026-01711-0">Celik et al., Genome Medicine 2026</a>).</p>
+    <p>We now aim to model dormancy as a dynamic process rather than a fixed cell type (<a href="https://doi.org/10.3390/biom16050633">Spink et al., Biomolecules 2026</a>). With <a href="https://www.ucl.ac.uk/life-sciences/news/2026/oct/ps800000-funding-harness-ai-predict-late-breast-cancer-recurrence">Breast Cancer Now</a> funding, we are studying how cells enter, maintain and exit dormancy in ER+ breast cancer that recurs late, and we are asking why cell cycle dysregulation differs between tissues.</p>
+  </div>
+  <figure class="figure wide-figure">
+    <img src="{{ '/images/figures/dormancy-states.jpg' | relative_url }}" alt="Maps of 85,759 malignant breast cancer cells, first by cell type and then by cell cycle state, with a scoring step between them and donut charts of the proportions">
+    <figcaption>Scoring 85,759 malignant cells from breast tumours for G0 arrest, and splitting them into cycling, intermediate and G0 states. From Celik et al., Genome Medicine 2026.</figcaption>
+  </figure>
+</section>
 
-    <!-- Customized Bootstrap + Font Awesome + Solarized -->
-    <link href="/css/style.css" rel="stylesheet" media="screen">
+<section class="topic" id="plasticity">
+  <div class="topic-text">
+    <h2>Cell plasticity</h2>
+    <p>During the epithelial-mesenchymal transition (EMT), cells pass through a range of intermediate states, which differ in how they interact with their surroundings and respond to stress. We want to know what stabilises some of these states and keeps others plastic.</p>
+    <p>Across 7,180 tumours of epithelial origin, we identified epithelial, hybrid and mesenchymal macro-states with prognostic value, and catalogued the genomic events linked to each. The hybrid state was associated with increased aneuploidy (<a href="https://doi.org/10.1038/s41467-023-36439-7">Malagoli Tagliazucchi et al., Nature Communications 2023</a>).</p>
+    <p>In breast cancer tissue, we found stable niches near hypoxic and angiogenic regions, shielded by fibroblasts and macrophages. Hybrid and mesenchymal areas followed gradients of progressive immunosuppression (<a href="https://doi.org/10.1186/s13059-024-03428-y">Withnell and Secrier, Genome Biology 2024</a>).</p>
+    <p>With <a href="{{ '/methods/#spice' | relative_url }}">SPiCe</a>, we use the predictability of a cell's state as a measure of its plasticity. Mesenchymal states are the most predictable, stabilised by copy number alterations and cues from the microenvironment, with myofibroblasts acting over long distances. Hybrid states are the least predictable, which suggests greater plasticity (<a href="https://link.springer.com/article/10.1186/s13059-026-04350-1">Withnell et al., Genome Biology 2026</a>).</p>
+  </div>
+  <figure class="figure">
+    <img src="{{ '/images/figures/spice-emt-states.jpg' | relative_url }}" alt="Map of a breast tumour section. Rounded ducts contain mostly epithelial cells, while a large area of tumour on the left has many mesenchymal cells" loading="lazy">
+    <figcaption><span class="key"><b><i style="background:#001d42"></i>Epithelial</b> <b><i style="background:#5f93c4"></i>Hybrid epithelial</b> <b><i style="background:#f7a8bb"></i>Hybrid mesenchymal</b> <b><i style="background:#ee1b52"></i>Mesenchymal</b></span> The states of 55,147 tumour cells in a breast cancer section, with all other cells in pale grey. Drawn from the example data released with SPiCe.</figcaption>
+  </figure>
+</section>
 
-	<!-- Favicon -->
-	<link rel="shortcut icon" href="/images/logoSecrier.png"/>
+<section class="topic flip" id="tissue">
+  <div class="topic-text">
+    <h2>Tissue structure and dynamics</h2>
+    <p>A tissue is an ecosystem. Cells compete for space and resources, signal to their neighbours, and organise into communities whose composition shifts over time. To describe these communities and how they change, we combine AI with methods from ecology and geospatial statistics, and we develop much of this toolkit with ecologists at UCL.</p>
+    <p>Somatic evolution does not stop at the tumour. Healthy tissue also accumulates mutations and selects between cell states, and seeing where the two diverge is part of what we are after.</p>
+    <p>In breast cancer, dormant and proliferating cells occupy distinct niches. G0 cells lie close to CXCL10+ macrophages and myofibroblastic fibroblasts, in areas with complement activity. Proliferative areas are associated with CLEC9A+ dendritic cells and PERK signalling (<a href="https://doi.org/10.1186/s13073-026-01711-0">Celik et al., Genome Medicine 2026</a>). We have reviewed how spatial data can be used to define such cell states and niches, and where the methods still fall short (<a href="https://doi.org/10.1002/1878-0261.70100">Celik et al., Molecular Oncology 2025</a>).</p>
+  </div>
+  <figure class="figure">
+    <img src="{{ '/images/figures/dormant-niche.jpg' | relative_url }}" alt="Stained breast tumour section with areas rich in dormant cells and in macrophages marked, some of them overlapping" loading="lazy">
+    <figcaption><span class="key"><b><i style="background:#6a5acd"></i>G0 hotspots</b> <b><i style="background:#f2b705"></i>CXCL10+ macrophages</b> <b><i style="background:#000"></i>Both</b></span> Dormant cancer cells and macrophages share niches in a breast tumour section, circled where the two coincide most strongly. From the analysis for Celik et al., 2026.</figcaption>
+  </figure>
+</section>
 
-	<!-- Google Analytics -->
-	<script>
-		(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-		(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-		m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-		})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+<section class="topic stacked" id="resistance">
+  <div class="topic-text">
+    <h2>Resistance to treatment</h2>
+    <p>Dormancy and plasticity both contribute to resistance. Using single-cell data, we showed that G0 arrest underlies unfavourable responses to drugs that act on the cell cycle, kinase signalling and epigenetic regulation (<a href="https://doi.org/10.1186/s13059-023-02963-4">Wiecek et al., Genome Biology 2023</a>).</p>
+    <p>These insights can point to vulnerabilities. Dormant and proliferative niches in breast cancer have distinct predicted drug sensitivities (<a href="https://doi.org/10.1186/s13073-026-01711-0">Celik et al., Genome Medicine 2026</a>), and our signature of defective DNA repair is associated with response to PARP inhibitors (<a href="https://doi.org/10.1186/s13073-023-01239-7">Jacobson et al., Genome Medicine 2023</a>).</p>
+  </div>
+  <figure class="figure wide-figure">
+    <img src="{{ '/images/figures/drug-induced-dormancy.png' | relative_url }}" alt="Chart of 188 drugs grouped by target, showing the share of lung cancer cells left in G0 arrest. Epigenetic and cell cycle drugs leave the most" loading="lazy">
+    <figcaption>Lung cancer cells left in G0 arrest a day after treatment, across 188 drugs grouped by what they target. Navy marks drugs that leave more arrested cells than no treatment at all, red those that leave fewer. Drawn from the data for Wiecek et al., 2023.</figcaption>
+  </figure>
+</section>
 
-		ga('create', 'UA-58618307-1', 'cole-trapnell-lab.github.io');
-		ga('send', 'pageview');
+<section class="topic" id="mutational">
+  <div class="topic-text">
+    <h2>Mutational processes</h2>
+    <p>Mutational processes leave signatures in a tumour's genome that record what damaged its DNA and what failed to repair it. These signatures are read out in two directions. They trace how a tumour arose and progressed, and some of them provide clues to how a tumour will respond to treatment.</p>
+    <p>We study how a tumour arises and progresses in oesophageal adenocarcinoma, where the genome records the course of the disease. As part of the OCCAMS consortium we used mutational signatures to define subgroups of this cancer that differ in origin and in therapeutic options (<a href="https://doi.org/10.1038/ng.3659">Secrier, Li et al., Nature Genetics 2016</a>), then followed the processes themselves across 997 samples, from Barrett oesophagus through primary tumours to metastases (<a href="https://doi.org/10.1038/s41467-023-39957-6">Abbas et al., Nature Communications 2023</a>).</p>
+    <p><strong>SBS17a and SBS17b</strong> dominate that landscape, and go together with TP53 mutations, increased proliferation, genomic instability and progression. <strong>APOBEC mutagenesis</strong> is a weaker but persistent signal, amplified in primary tumours. <strong>Defective DNA repair</strong> appears in up to half of the cohort, homologous recombination among them, and a defect in base excision repair carries a notably poor prognosis.</p>
+    <p>Other signatures point to treatment. <strong>Homologous recombination deficiency</strong> is a repair defect that sensitises tumours to PARP inhibitors, so detecting it changes what a patient can be offered. In breast cancer, we built a classifier that recognises it from small insertions and deletions in exome data, and a 228-gene expression signature that extends this to single cells, where deficient cells appear to interact differently with their microenvironment (<a href="https://doi.org/10.1186/s13073-023-01239-7">Jacobson et al., Genome Medicine 2023</a>).</p>
+  </div>
+  <figure class="figure">
+    <img src="{{ '/images/figures/sbs17-signature.png' | relative_url }}" alt="Bar chart of the SBS17b mutational signature, dominated by T to G changes, above all CTT to CGT" loading="lazy">
+    <figcaption>The SBS17b signature, as extracted from oesophageal adenocarcinoma genomes. Bars show the 96 types of single-base change. Redrawn from the data for Abbas et al., 2023.</figcaption>
+  </figure>
+</section>
 
-	</script>
-
-</head>
-
-<body>
-
-	<div class="container">
-
-	<div class="container" style="max-width: 1200px">
-
-  <div class="smallhead" align="justify">The focus of the group is applying and developing new computational methodology with the purpose of understanding
-		genetic influences in disease development, the role of genomic instability, cell state transitions and the contribution of the immune system to
-		disease progression. Our ultimate goal is to develop new strategies for early cancer detection and/or treatment management.</div>
-            <div class="bigspacer"></div>
-
-</div>
-
-<hr>
-
-<div class="row featurette">
-	<div class="container">
-
-	<div class="container" style="max-width: 1200px">
-			<div class="head">
-				<a class="off">Mutational processes and early cancer development</a>
-			</div>
-			<div class="bigspacer"></div>
-			<div class="note">
-
-
-				<p align="justify">
-							We have previously shown that mutational footprints associated with extrinsic and intrinsic risk factors
-					of cancer can be used to inform aetiology and treatment options in oesophageal adenocarcinoma (Secrier, Li et al, Nat Genet 2016). Specifically, we uncovered
-				three distinct subtypes of this cancer with distinct therapeutic opportunities, including a subgroup with high mutational burden,
-				which could benefit from immunotherapy, and one with prevalent DNA damage defects in the homologous recombination pathway,
-			for which PARP inhibitors may be effective. Moreover, we have characterised the dynamics of mutational processes across disease stages, from Barrett Oesophagus to primary tumours and metastases (Abbas et al, Nat Commun 2023).</p>
-			<p align="justify"> We are currently investigating further mechanisms of mutational signature development and their involvement in cancer progression.</p>
-		</div>
-		<div class="col-md-2" ></div>
-		<div class="col-md-8" >
-		<a class="off">
-						<img style="width:100%" class="media-object" src="/images/projects/sigOAC.png">
-						<div class="note">
-						<figcaption align="justify">Dominant mutational processes acting in oesophageal adenocarcinoma.
-						 Subgroups of distinct aetiology emerge from mutational signature analysis using whole-genome
-						 sequencing data (Secrier, Li et al, Nat Genet 2016).</figcaption>
-						 <br><br>
-					 </div>
-					</a>
-				</div>
-				<div class="bigspacer"></div>
-		</div>
-
-	</div>
-
-
-<div class="container">
-
-<div class="container" style="max-width: 1200px">
-		<div class="head">
-			<a class="off">Tumour-microenvironment crosstalk in single cells and spatially profiled datasets</a>
-		</div>
-		<div class="bigspacer"></div>
-		<div class="note">
-
-
-			<p align="justify">
-						We are interested in developing new methodology for evaluating cancer-immune cell interactions and immune activity as determined by cancer cell plasticity. 
-</p>
-	<div class="col-md-2" ></div>
-	<div class="col-md-8" >
-	<a class="off">
-					<img style="width:100%" class="media-object" src="/images/projects/spatial.png">
-					<div class="note">
-					<figcaption align="justify">Identifying spatial transcriptomics hotspots capturing EMT transformation and evaluating their proximity to different immune cell populations.</figcaption>
-					<br><br>
-				 </div>
-				</a>
-			</div>
-			<div class="bigspacer"></div>
-	</div>
-	</div>
-</div>
-
-
-<div class="container">
-
-<div class="container" style="max-width: 1200px">
-		<div class="head">
-			<a class="off">Phenotypic discovery in digital pathology data</a>
-		</div>
-		<div class="bigspacer"></div>
-		<div class="note">
-
-
-			<p align="justify">
-						We employ deep learning and graph-based methodology to discover cell states and phenotypes from cancer histopathology images.
-						We are developing multi-omics and imaging data integration approaches that enable us to explore tumour dormancy, the epithelial-to-mesenchymal transition and the role of the tumour microenvironment in cancer progression.
-</p>
-	<div class="col-md-2" ></div>
-	<div class="col-md-8" >
-	<a class="off">
-					<img style="width:100%" class="media-object" src="/images/projects/AIforGeneric.jpg">
-					<div class="note">
-					<figcaption align="justify">Workflow for learning phenotypic patterns and structures in cancer histopathology slides.</figcaption>
-					<br><br>
-				 </div>
-				</a>
-			</div>
-			<div class="bigspacer"></div>
-	</div>
-	</div>
-</div>
-</div>
-
-	<hr class="featurette-divider">
-
-	<!-- <div class="bigspacer"></div>
-	<div class="bigspacer"></div> -->
-
-	<!--<div class="row featurette">
-	<div class="col-md-2"> <div class="title"> Neurobio </div></div>
-	<div class="col-md-10">
-
-
-
-
-
-
-
-
-			<div class="col-md-16 projectbox">
-				<div class="head">
-					<a class="off">Cellular and microenvironment regulation in neurodegenerative diseases</a>
-				</div>
-				<div class="bigspacer"></div>
-				<div class="note">
-					<p align="justify">This is a new direction of research in the group that we are starting to
-						expand through collaborations with the UCL Institute of Neurology and the German Center for Neurodegenerative
-						Diseases (DFZN, Bonn). The focus is on epigenetic regulation of disease and immune system involvement.</p>
-				</div>
-				<div class="smallspacer"></div>
-			</div>
-
-
-		</div>
-		</div>
-
-		<hr class="featurette-divider">
-
-		<!-- <div class="bigspacer"></div>
-		<div class="bigspacer"></div> -->
-
-		<div class="row featurette">
-		<div class="col-md-2"> <div class="title"> Methods </div></div>
-		<div class="col-md-10">
-
-
-
-
-				<div class="col-md-16 projectbox">
-					<div class="head">
-						<a class="off">AI & machine learning</a>
-					</div>
-					<div class="smallspacer"></div>
-					<div class="note">
-						<p align="justify">We apply unsupervised and supervised learning approaches for the purpose
-						of patient stratification and prediction of disease outcome or response to therapy. At the cellular level,
-					we apply similar methods to understand dependencies within protein interaction networks and the effect of signal
-					propagation within key pathways regulating oncogenic activation, senescence, dormancy, metastasis etc. </p>
-					</div>
-					<div class="smallspacer"></div>
-					<div class="bigspacer"></div>
-
-					<div class="head">
-						<a class="off">Data integration</a>
-					</div>
-					<div class="smallspacer"></div>
-					<div class="note">
-						<p align="justify">We are developing new tools for multi-omics data integration. Methods employed include:
-						causal reasoning, predictive models, network analysis, hotspot/module identification etc.</p>
-					</div>
-					<div class="smallspacer"></div>
-					<div class="bigspacer"></div>
-				</div>
-
-
-			</div>
-			</div>
-
-
-	</div>
-
-	<div id="footer"><span style="display:none">foo</span></div>
-
-	<!-- MathJax support -->
-	<script type="text/javascript"
-	 src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
-	<!-- MathJax config -->
-	<script src="/js/mathjax.config.js"></script>
-
-</body>
+<p class="actions band-top"><a class="button" href="{{ '/methods/' | relative_url }}">Our methods and software</a> <a class="button plain" href="{{ '/papers/' | relative_url }}">All papers</a></p>

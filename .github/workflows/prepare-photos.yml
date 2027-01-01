@@ -1,0 +1,28 @@
+name: Prepare photos
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ["images/people/**", "images/gallery/**"]
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: prepare-photos
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install "pillow>=11,<14" "pillow-heif~=1.0" "opencv-python-headless~=4.10" "numpy>=2,<3"
+      - run: python scripts/prepare_photos.py
+      - name: Save and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish.sh "Crop and resize photos" images _people
