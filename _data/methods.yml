@@ -3,6 +3,7 @@
 - group: Spatial omics
   tools:
     - name: SPiCe
+      short: cell state from genome and neighbours
       figure:
         image: /images/figures/method-spice.jpg
         alt: "A spatial transcriptomics slide becomes a graph of cancer cells and their neighbours, and each cancer cell's state is predicted from its neighbours and its copy number alterations"
@@ -15,6 +16,7 @@
       paper: https://link.springer.com/article/10.1186/s13059-026-04350-1
       cite: Genome Biology 2026
     - name: SpottedPy
+      short: hotspots and the distances between them
       logo: /images/logos/spottedpy.jpg
       logo_tall: true
       figure:
@@ -28,6 +30,7 @@
       paper: https://doi.org/10.1186/s13059-024-03428-y
       cite: Genome Biology 2024
     - name: EnrichMap
+      short: gene set scores across a tissue
       logo: /images/logos/enrichmap.jpg
       language: Python
       summary: Scores gene sets across a tissue while accounting for spatial structure, batch effects and random expectation. It works across platforms, including Visium, Xenium, MERFISH and imaging mass cytometry.
@@ -44,6 +47,7 @@
 - group: AI for single-cell data
   tools:
     - name: G0-FM
+      short: arrested and cycling cells, from a foundation model
       language: Python
       summary: A single-cell foundation model adapted to tell apart G0 arrested, slow-cycling and fast-cycling cancer cells. Trained on breast cancer.
       code: https://github.com/secrierlab/G0-FM
@@ -54,6 +58,7 @@
         alt: "Pipeline: a single-cell dataset is filtered and normalised, passed through a language model, then fused into a classifier of cell cycle states, with ROC curves and embedding maps below"
         caption: Adapting a single-cell language model and fusing the parts into a classifier of G0, slow-cycling and fast-cycling cells, with how well it separates the three states.
     - name: EMP-FM
+      short: cells through epithelial-mesenchymal transitions
       language: Python
       summary: Foundation models adapted to follow cells through epithelial-mesenchymal transitions, benchmarked against machine learning and standard bioinformatics methods.
       code: https://github.com/secrierlab/EMP-FM
@@ -64,6 +69,7 @@
         alt: "Pipeline in three stages: aligning the embedding space for EMT, fusing the parts into one model, then applying it to external datasets"
         caption: Training in two stages, then applying the model and ranking genes in datasets it has not seen.
     - name: Benchmarking AI agents
+      short: LLM agents for cell type annotation
       summary: A test of five large language model agents that label cell types, on 73 cancer datasets from 14 tumour types. How cells are clustered beforehand strongly limits how well the agents do.
       paper: https://doi.org/10.64898/2026.12.14.773953
       cite: bioRxiv 2026
@@ -71,6 +77,7 @@
 - group: Cell states and mutational processes
   tools:
     - name: QuieScore
+      short: how strongly a tumour is arrested in G0
       language: R
       summary: Estimates how strongly tumours or single cells are arrested in G0, from gene expression.
       code: https://github.com/dkornai/QuieScore
@@ -81,6 +88,7 @@
         alt: "Genes shared by five forms of quiescence are split into up and downregulated sets, scored in bulk or single-cell expression data, and combined into one G0 arrest score per sample"
         caption: Genes common to five forms of quiescence are scored up and down in each sample, and combined into one G0 arrest score.
     - name: Multiscale HRD
+      short: recombination deficiency, exome to single cell
       language: R
       summary: Classifies homologous recombination deficiency in breast cancer from exome mutations, and scores it in bulk and single-cell expression data with a 228-gene signature.
       code: https://github.com/secrierlab/MultiscaleHRD
@@ -94,6 +102,7 @@
 - group: Digital pathology
   tools:
     - name: HistoMIL
+      short: multiple instance learning on whole slides
       logo: /images/logos/histomil.jpg
       language: Python
       summary: Trains and applies multiple instance learning models on whole-slide histopathology images, for example to predict molecular features from standard H&E slides.
@@ -105,6 +114,7 @@
         alt: "Pipeline: slides and bulk expression from a cohort, pre-processing, augmentation, a feature network, a multiple instance learning aggregator and a classifier, giving slide-level and patch-level predictions"
         caption: From whole-slide images and matched expression data to slide-level and patch-level predictions, with a choice of aggregators.
     - name: PEKA
+      short: gene expression from pathology images
       language: Python
       summary: Transfers knowledge from a single-cell foundation model to a pathology image model, to improve the prediction of gene expression from tissue slides.
       code: https://github.com/RunningStone/PEKA

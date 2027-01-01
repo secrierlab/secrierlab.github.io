@@ -6,24 +6,25 @@ permalink: /methods/
 description: Open-source software from the Secrier Lab for spatial omics, single-cell AI, tumour dormancy and mutational processes.
 lede: We develop computational methods for single-cell and spatial omics data, combining AI with statistics borrowed from ecology and geography. Our software is open source and free to use.
 ---
+<nav class="tool-index" aria-label="Software on this page">
+{% for g in site.data.methods %}{% for t in g.tools %}
+  <a href="#{{ t.name | slugify }}"><b>{{ t.name }}</b><span>{{ t.short }}</span></a>
+{% endfor %}{% endfor %}
+</nav>
 {% for g in site.data.methods %}
 <section class="methods">
-  <div class="methods-head">
-    <h2>{{ g.group }}</h2>
-  </div>
-  <div>
-    <ul class="tools">
-    {% for t in g.tools %}
-      <li id="{{ t.name | slugify }}">
-        <h3>{{ t.name }}{% if t.language %} <span class="tag soft">{{ t.language }}</span>{% endif %}{% if t.logo %}<img class="tool-logo{% if t.logo_tall %} tool-logo-tall{% endif %}" src="{{ t.logo | relative_url }}" alt="">{% endif %}</h3>
-        <p>{{ t.summary | escape }}</p>
-        {% if t.install %}<p><code>{{ t.install }}</code></p>{% endif %}
-        <p class="tool-links">{% if t.code %}<a href="{{ t.code }}">Code</a>{% endif %}{% if t.docs %}<a href="{{ t.docs }}">Documentation</a>{% endif %}{% if t.paper %}<a href="{{ t.paper }}">{{ t.cite | default: "Paper" }}</a>{% endif %}</p>
-        {% if t.figure %}<figure class="figure tool-figure"><img src="{{ t.figure.image | relative_url }}" alt="{{ t.figure.alt | escape }}" loading="lazy"><figcaption>{{ t.figure.caption }}</figcaption></figure>{% endif %}
-      </li>
-    {% endfor %}
-    </ul>
-  </div>
+  <h2 class="methods-head">{{ g.group }}</h2>
+  <ul class="tools">
+  {% for t in g.tools %}
+    <li id="{{ t.name | slugify }}">
+      <h3>{{ t.name }}{% if t.language %} <span class="tag soft">{{ t.language }}</span>{% endif %}{% if t.logo %}<img class="tool-logo{% if t.logo_tall %} tool-logo-tall{% endif %}" src="{{ t.logo | relative_url }}" alt="">{% endif %}</h3>
+      <p>{{ t.summary | escape }}</p>
+      {% if t.install %}<p><code>{{ t.install }}</code></p>{% endif %}
+      <p class="tool-links">{% if t.code %}<a href="{{ t.code }}">Code</a>{% endif %}{% if t.docs %}<a href="{{ t.docs }}">Documentation</a>{% endif %}{% if t.paper %}<a href="{{ t.paper }}">{{ t.cite | default: "Paper" }}</a>{% endif %}</p>
+      {% if t.figure %}<figure class="figure tool-figure"><img src="{{ t.figure.image | relative_url }}" alt="{{ t.figure.alt | escape }}" loading="lazy"><figcaption>{{ t.figure.caption }}</figcaption></figure>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
 </section>
 {% endfor %}
 <section class="band-top prose">
