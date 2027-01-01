@@ -21,8 +21,8 @@
       logo_tall: true
       figure:
         image: /images/figures/method-spottedpy.jpg
-        alt: "Scored spatial data is filtered to a region of interest, hotspots are identified, then distances from each hotspot to other cell clusters are computed and compared"
-        caption: Hotspots are identified in scored spatial data, then distances from them to other clusters are computed and compared. Part of the SpottedPy workflow.
+        alt: "A spatial slide scored for cell states is filtered to a region of interest, and hotspots of those states are then identified within it"
+        caption: A slide scored for cell states or signatures is filtered to a region of interest, and hotspots are identified within it. The first step of the SpottedPy workflow.
       language: Python
       summary: Finds hotspots of a cell state or gene signature in spatial transcriptomics data, and measures how close they lie to other cells and features, from immediate neighbours to whole tissue regions.
       install: pip install spottedpy

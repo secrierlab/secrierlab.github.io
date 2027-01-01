@@ -3,6 +3,7 @@ title: "Beatriz Monterde Martínez"
 name: "Beatriz Monterde Martínez"
 status: current
 group: visiting
+order: 2
 role: "Visiting Researcher"
 affiliation: "Marie Skłodowska-Curie Postdoctoral Researcher, ICR London"
 email: "Beatriz.MonterdeMartinez@icr.ac.uk"

@@ -2,6 +2,7 @@
 name: "Shi Pan"
 status: current
 group: visiting
+order: 1
 role: "Visiting Research Fellow"
 email: "s.pan@ucl.ac.uk"
 pubs_as: "Pan S"
